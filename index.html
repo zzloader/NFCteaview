@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#32070a">
+<title>凤凰单丛 · 鸭屎香 | 产品防伪查询</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#edc98d;--line:#efc99445;--song:"Songti SC","STSong","SimSun",serif}
+body{margin:0;background:#260407;color:#fff0d5;font:15px "PingFang SC","Microsoft YaHei",sans-serif}
+.page{min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 73% 45%,#611318,#360609 48%,#200204)}
+header,footer{margin:0 5%;display:flex;align-items:center;justify-content:space-between;z-index:2}
+header{height:clamp(80px,11vh,110px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:13px;color:var(--gold);font: bold 23px var(--song);letter-spacing:5px}
+.logo small{display:block;font:9px Georgia;letter-spacing:2.1px;margin-top:5px}
+svg{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.logo svg{width:49px;height:49px}
+button,input{font:inherit;color:inherit;border:none;background:none}
+button{cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;letter-spacing:2px}
+button:hover{color:white}
+.help{color:#f4d7ad;font-size:14px;min-height:42px}
+main{flex:1;display:grid;grid-template-columns:54% 46%;align-items:center;position:relative;min-height:586px}
+.scene{position:absolute;inset:-12vh 39% -11vh -4%;z-index:-1;mask-image:linear-gradient(90deg,black 63%,transparent 100%)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block;animation:arrive 1.65s ease-out both}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#1c010583,transparent 21%,transparent 74%,#180103bc)}
+.dust{position:absolute;inset:0;pointer-events:none}
+i{position:absolute;background:#ffda82;border-radius:50%;box-shadow:0 0 6px #ffc760;animation:rise 8s linear infinite;opacity:0}
+section{grid-column:2;width:min(78%,474px);margin-left:4%;padding:42px 0;animation:reveal 1s .15s both}
+.tag{display:flex;align-items:center;gap:12px;font:12px Georgia;letter-spacing:3.5px;color:var(--gold)}
+.tag:before{content:"";width:38px;height:1px;background:var(--gold)}
+h1{font:normal clamp(66px,6.2vw,106px)/1.18 var(--song);letter-spacing:.12em;margin:23px 0 15px;display:flex;align-items:center;color:#ffebc6}
+.seal{font:normal 17px/1 var(--song);writing-mode:vertical-rl;color:#ffd69c;background:#b7271f;border:1px solid #f19863;outline:1px solid #b7271f;padding:6px 3px 3px;letter-spacing:3px;border-radius:4px;margin-left:6px}
+.origin{font:18px var(--song);letter-spacing:4px;color:#efd0a2}
+.divider{display:flex;align-items:center;gap:10px;margin:clamp(28px,4.5vh,55px) 0 26px;color:#dfb478}
+.divider:after,.divider:before{content:"";height:1px;background:var(--line);flex:1}
+.divider:before{flex:.09}
+label{display:flex;align-items:center;gap:10px;font:22px var(--song);letter-spacing:3px}
+label svg{color:var(--gold);width:25px;height:25px}
+.field{margin:19px 0 16px;position:relative}
+input{height:56px;border:1px solid #edc98d75;border-radius:5px;padding:0 65px 0 18px;width:100%;background:#21030544;font-size:18px;letter-spacing:1px}
+input::placeholder{font-size:15px;color:#dcbaa1af}
+input:focus{outline:1px solid var(--gold)}
+.field button{position:absolute;right:0;height:100%;width:64px;color:var(--gold);font-size:14px}
+.submit{width:100%;height:56px;color:#59150d;background:linear-gradient(107deg,#deb177,#ffdfaa 47%,#e1b477);font:bold 19px var(--song);letter-spacing:5px;border-radius:5px;transition:.3s;position:relative;overflow:hidden}
+.submit:hover{color:#52120c;filter:brightness(1.1);transform:translateY(-2px)}
+.submit:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff8 50%,transparent 65%);animation:shine 6s infinite}
+.submit svg{position:absolute;right:22px;width:25px}
+.note{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:#d0a58d;font-size:13px;letter-spacing:1px}
+.note button{font-size:13px;color:var(--gold);letter-spacing:1px;min-height:32px}
+#msg{color:#ffcf99;line-height:1.6;margin-top:10px}
+#msg:empty{display:none}
+footer{justify-content:center;gap:19px;color:#dfb786;font:16px var(--song);letter-spacing:5px;height:clamp(70px,10vh,100px)}
+footer:before,footer:after{content:"";width:9%;height:1px;background:linear-gradient(90deg,transparent,#ddb47a99)}
+footer:after{transform:rotate(180deg)}
+dialog{background:linear-gradient(130deg,#601318,#310609);color:#f5dabb;padding:30px;width:min(90%,410px);border:1px solid #bf925e;border-radius:8px;line-height:1.9}
+dialog::backdrop{background:#160104ac;backdrop-filter:blur(5px)}
+dialog h2{font:25px var(--song);letter-spacing:3px;color:var(--gold);margin:0 0 15px}
+dialog p{white-space:pre-line;overflow-wrap:anywhere;margin-bottom:25px}
+@keyframes arrive{from{transform:scale(1.05)}}
+@keyframes reveal{from{opacity:0;transform:translateY(18px)}}
+@keyframes shine{0%,60%{transform:translateX(-100%)}90%,100%{transform:translateX(100%)}}
+@keyframes rise{0%{transform:translateY(0)}40%{opacity:.7}100%{transform:translate(32px,-180px)}}
+@media(min-width:801px){.scene img{object-fit:fill;width:min(65vw,94vh);min-width:690px;height:auto;position:absolute;left:50%;top:52%;translate:-50% -50%;mask-image:linear-gradient(transparent,black 12%,black 83%,transparent),linear-gradient(90deg,transparent,black 10%,black 85%,transparent);mask-composite:intersect}}
+@media(max-width:800px){
+header{height:66px;margin:0 6%}.logo{font-size:17px;letter-spacing:3px;gap:7px}.logo small{font-size:7px;letter-spacing:1.25px;margin-top:3px}.logo svg{width:35px;height:35px}.help{font-size:12px;gap:5px}
+main{display:block;min-height:auto}.scene{position:relative;inset:auto;width:100%;height:min(94vw,480px);max-width:510px;margin-inline:auto;mask-image:linear-gradient(transparent,black 15%,black 80%,transparent);margin-top:-12px}
+.scene img{object-fit:cover;mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)}
+.scene:after{background:none}
+section{width:min(86%,460px);margin:-10px auto 0;padding:0;text-align:center;position:relative}
+.tag,h1{justify-content:center}.tag{font-size:10px;letter-spacing:2px}.tag:after{content:"";height:1px;background:var(--gold);width:38px}
+h1{font-size:48px;margin:10px 0}.seal{font-size:12px;padding:4px 2px 1px}.origin{font-size:14px;letter-spacing:3px}
+.divider{margin:15px 0}.divider:before{flex:1}label{font-size:18px}label svg{width:21px}.field{margin:13px 0}input,.submit{height:50px}.note{margin-top:7px}footer{font-size:12px;letter-spacing:2px;gap:8px;height:62px}
+}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+
+a{color:inherit;text-decoration:none}
+nav{display:flex;gap:3.5vw;font-size:14px;letter-spacing:2px;color:#f2d6b0}
+nav a:hover,footer a:hover{color:white}
+article{background:#f6efdf;color:#402218;font-family:var(--song)}
+.spread{width:min(84%,1180px);margin:auto;padding:clamp(70px,8vw,132px) 0;display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+figure{margin:0;overflow:hidden}
+figure img{display:block;width:100%;aspect-ratio:1.04;object-fit:cover;transition:transform 1.6s}
+figure:hover img{transform:scale(1.045)}
+.kicker{color:#962d21;letter-spacing:4px;font:15px var(--song);letter-spacing:3px;display:flex;align-items:center;gap:14px}
+.kicker:before{content:"";width:35px;height:1px;background:currentColor}
+.kicker span{font:11px Georgia;letter-spacing:2px}
+article h2{font:normal clamp(32px,3.2vw,52px)/1.4 var(--song);letter-spacing:.05em;margin:22px 0}
+article p{font:16px/2.15 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:1px;color:#725543;margin:0}
+dl{margin:34px 0 0}
+dl div{display:flex;align-items:center;padding:17px 0;border-top:1px solid #a27b573f}
+dt{letter-spacing:5px;color:#982e20;font-size:18px}
+dd{font-size:17px;letter-spacing:2px}
+#place{position:relative;isolation:isolate;color:#fff3d9;padding:clamp(110px,14vw,245px) 9%;background:#23190f}
+#place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#place:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#160f08df,transparent 85%);z-index:-1}
+#place .kicker{color:#ffda9d}
+#place p{color:#fff0d9;max-width:445px}
+#process figure{grid-column:2;grid-row:1}
+#process img{aspect-ratio:4/5}
+details{border-bottom:1px solid #a27b5759}
+summary{list-style:none;cursor:pointer;padding:15px 0;display:flex;align-items:center;gap:25px;font-size:20px;letter-spacing:3px}
+summary::-webkit-details-marker{display:none}
+summary span{font:italic 16px Georgia;color:#a2432e}
+summary:after{content:"+";margin-left:auto;color:#982e20}
+details[open] summary:after{content:"−"}
+details p{padding:0 0 16px 46px;font-size:15px}
+.end{text-align:center;padding:65px 5%;background:radial-gradient(ellipse at top,#681515,#290305);color:var(--gold)}
+.end h2{font-size:clamp(19px,2vw,32px);margin:0 0 28px}
+.end a{display:inline-block;padding:13px 26px;border:1px solid #edc98d80;letter-spacing:3px}
+.end small{display:block;margin-top:28px;color:#d4a584;line-height:2}
+@media(max-width:800px){
+nav{display:none}.spread{display:flex;flex-direction:column;gap:34px;width:86%;padding:54px 0}
+figure,.copy{width:100%}figure img,#process img{aspect-ratio:1.3}
+article h2{font-size:clamp(25px,6.8vw,36px);margin:16px 0}article p{font-size:15px}
+#place{padding:225px 7% 48px}#place img{object-position:69% center}
+#place:before{background:linear-gradient(transparent,#130c05ed)}
+dl{margin-top:24px}dd{margin-left:24px;font-size:16px}.kicker{gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.waiting{opacity:0;transform:translateY(22px)}.copy,figure{transition:opacity .8s,transform .9s}}
+</style>
+<div class="page" id="top">
+<header>
+<div class="logo"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><circle cx="33" cy="15" r="4"/><path d="M3 32 16 18l13 16M11 32l12-19 17 21M25 32l10-10 14 11M7 38q11-8 25 0t13-1M12 43q12-8 26 2M19 46q8-4 14 1"/></svg><div>凤凰单丛<small>FENGHUANG DANCONG</small></div></div>
+<nav><a href="#taste">产品介绍</a><a href="#place">产地风土</a><a href="#process">制茶工艺</a></nav><button class="help" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.2"/></svg>查验说明</button>
+</header>
+<main>
+<div class="scene"><img src="tea.webp" alt="鸭屎香红色金印茶罐"><div class="dust"></div></div>
+<section>
+<div class="tag">FENGHUANG DANCONG</div>
+<h1>鸭屎香<span class="seal">单丛</span></h1>
+<div class="origin">广东潮州 · 凤凰山乌龙茶</div>
+<div class="divider"><svg viewBox="0 0 24 24"><path d="M12 21Q10 11 2 9q0 10 10 12Zm0 0Q10 7 22 3q1 13-10 18Zm0 0 6-12"/></svg></div>
+<form>
+<label for="code"><svg viewBox="0 0 24 24"><path d="M12 2Q8 5 3 5v6q0 7 9 11 9-4 9-11V5q-5 0-9-3Z M8 12l3 3 5-6"/></svg>产品防伪查询</label>
+<div class="field"><input id="code" placeholder="请输入 16 位防伪码" inputmode="numeric" autocomplete="off"><button id="paste" type="button">粘贴</button></div>
+<button class="submit">立即查验<svg viewBox="0 0 24 20"><path d="M1 10h21l-6-6m6 6-6 6"/></svg></button>
+<div role="status" id="msg"></div>
+<div class="note">演示版 · 未连接防伪库<button type="button" id="demo">体验示例码 ›</button></div>
+</form>
+</section>
+</main>
+<footer><a href="#taste">探索一杯单丛 ﹀</a></footer>
+</div>
+
+<article>
+<div class="spread" id="taste">
+<figure><img src="cup.webp" loading="lazy" alt="白瓷杯中的金色茶汤与条索状干茶"></figure>
+<div class="copy">
+<div class="kicker">产品介绍 <span>01 / TASTING</span></div>
+<h2>一盏花香，满口回甘</h2>
+<p>鸭屎香是凤凰单丛的一种香型。名字听来俏皮，香气却清雅。揭开盖碗，先闻一缕清甜的花香。啜一小口，待茶汤咽下，再细品舌根慢慢泛起的甜。</p>
+<dl><div><dt>观色</dt><dd>汤色金黄，清透明亮</dd></div><div><dt>闻香</dt><dd>花香轻扬，杯底留香</dd></div><div><dt>品味</dt><dd>入口醇爽，余味甘润</dd></div></dl>
+</div></div>
+<div id="place">
+<img loading="lazy" src="mountain.webp" alt="晨光照进云雾间的山地茶园，产区意境图">
+<div class="copy"><div class="kicker">产地风土 <span>02 / ORIGIN</span></div>
+<h2>广东潮州 · 凤凰山</h2>
+<p>从潮州往北，山路蜿蜒入云。凤凰山的茶树沿山坡生长，晨雾散去，阳光才落到叶面。山间的湿度、日照和昼夜温差，共同影响着茶叶的生长。当地人把杯中这种独特的风味称作「山韵」。</p></div>
+</div>
+<div class="spread" id="process">
+<figure><img loading="lazy" src="craft.webp" alt="制茶人在竹筛上翻动茶青，工艺示意图"></figure>
+<div class="copy"><div class="kicker">制茶工艺 <span>03 / CRAFT</span></div>
+<h2>六道工序，叶渐生香</h2>
+<details name="steps" ><summary><span>01</span>晒青</summary><p>把鲜叶薄薄摊开，借日光散去部分水分，让挺立的叶片逐渐柔软。</p></details><details name="steps" ><summary><span>02</span>凉青</summary><p>移至阴凉通风处摊放，让叶温降下来，叶梗和叶片之间的水分重新分布。</p></details><details name="steps" open><summary><span>03</span>做青</summary><p>轻摇、碰青与静置交替进行。叶缘相互碰撞，逐渐泛红，青气渐退，花香渐显。</p></details><details name="steps" ><summary><span>04</span>杀青</summary><p>待香气和叶色恰到好处，迅速加热，抑制酶的活性，让氧化停在合适的程度。</p></details><details name="steps" ><summary><span>05</span>揉捻</summary><p>趁叶片柔软时揉卷，使茶叶紧结成条，冲泡时茶汁更容易浸出。</p></details><details name="steps" ><summary><span>06</span>干燥</summary><p>分次烘焙，逐步降低茶叶含水量。焙火的轻重也会影响成茶的香气和口感。</p></details>
+</div></div>
+<div class="end"><h2>风从凤凰山来，携一缕茶香入梦</h2><a href="#top">返回防伪查询 ↑</a><small>配图为意境示意，风味与工艺为茶类介绍<br>具体产品信息请以实物包装为准</small></div>
+</article>
+<dialog><h2></h2><p></p><button class="submit" id="close">我知道了</button></dialog>
+<script>
+const $=s=>document.querySelector(s), code=$('#code'),msg=$('#msg'),modal=$('dialog'),sample='2026888812345678';
+function show(title,body){
+ $('dialog h2').textContent=title;
+ $('dialog p').textContent=body;
+ modal.showModal()
+}
+$('#close').onclick=()=>modal.close()
+$('#help').onclick=()=>show('查验说明','请在茶罐或外包装上找到防伪标签。如有涂层，请轻轻刮开，按顺序输入数字。\n\n本页采用 16 位数字作为演示格式。示例码仅用于体验流程，无法判断实物真伪。实际查验请以品牌方公布的渠道为准。')
+code.oninput=()=>msg.textContent=''
+$('#paste').onclick=async()=>{
+ try{const value=await navigator.clipboard.readText();if(!value)throw Error();code.value=value.trim();code.oninput()}
+ catch{msg.textContent='请在输入框内长按粘贴，或按 Ctrl / ⌘ + V。'}
+ code.focus()
+}
+$('#demo').onclick=()=>{code.value=sample;code.oninput();code.focus()}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const value=code.value.replace(/[\s-]/g,'')
+ if(!/^\d{16}$/.test(value)){msg.textContent='请输入完整的 16 位数字防伪码。';code.focus();return}
+ if(value===sample)show('示例码匹配成功','凤凰单丛 · 鸭屎香\n示例编号　2026 8888 1234 5678\n\n仅展示查验流程，此结果不能作为正品凭证。')
+ else show('暂时无法查验','当前页面尚未连接品牌防伪数据库，无法判断产品真伪。请通过包装上标明的官方渠道查询。')
+}
+for(let n=0;n<38;n++){
+ const dot=document.createElement('i'),size=1+Math.random()*2
+ dot.style.cssText='left:'+Math.random()*95+'%;top:'+ (30+Math.random()*75)+'%;width:'+size+'px;height:'+size+'px;animation-delay:-'+Math.random()*8+'s'
+ $('.dust').append(dot)
+}
+
+if('IntersectionObserver' in window){
+ const viewer=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting){e.target.classList.remove('waiting');viewer.unobserve(e.target)}
+ }))
+ document.querySelectorAll('figure,.copy').forEach(el=>{el.classList.add('waiting');viewer.observe(el)})
+}
+</script>
+</html>
